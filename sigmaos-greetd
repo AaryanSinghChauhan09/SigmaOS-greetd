@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# sigmaos-greetd — greetd display manager control for SigmaOS.
+# Status, session listing, and tuigreet launcher integration.
+# Inspired by greetd(1), greetd-regreet, and tuigreet(1).
+#
+# Commands:
+#   sigmaos-greetd status          greetd service state
+#   sigmaos-greetd sessions        Available sessions (via tuigreet or config)
+#   sigmaos-greetd launch CMD      Launch a session command via greetd
+#   sigmaos-greetd config          Show greetd config
+#   sigmaos-greetd restart         Restart greetd (sudo)
+#   -h, --help                     Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 greetd missing.
+
+set -u
+PROG="sigmaos-greetd"
+GREETD="${SIGMAOS_GREETD:-greetd}"
+TUIGREET="${SIGMAOS_TUIGREET:-tuigreet}"
+SYSTEMCTL="${SIGMAOS_SYSTEMCTL:-systemctl}"
+SUDO="${SIGMAOS_SUDO:-sudo}"
+CONF="${SIGMAOS_GREETD_CONF:-/etc/greetd/config.toml}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  status          greetd service state
+  sessions        List sessions (tuigreet or config)
+  launch CMD      Launch session command via greetd
+  config          Show greetd config
+  restart         Restart greetd service (sudo)
+  -h, --help      Show this help
+EOF
+}
+
+have_greetd() {
+    command -v "$GREETD" >/dev/null 2>&1 || [[ -f "$CONF" ]] || {
+        echo "$PROG: greetd not found on this system" >&2; return 2; }
+}
+
+cmd_status() {
+    have_greetd || return 2
+    echo "Service: $($SYSTEMCTL is-active greetd 2>/dev/null || echo unknown)"
+    echo "Enabled: $($SYSTEMCTL is-enabled greetd 2>/dev/null || echo unknown)"
+    pgrep -x greetd >/dev/null && echo "Process: running" || echo "Process: not running"
+    [[ -f "$CONF" ]] && { echo; echo "== Config =="; grep -vE '^\s*#|^\s*$' "$CONF" | head -15; }
+}
+
+cmd_sessions() {
+    if command -v "$TUIGREET" >/dev/null 2>&1; then
+        "$TUIGREET" --help >/dev/null 2>&1 && echo "tuigreet available"
+        # tuigreet sessions come from config; list commands from config.toml
+        grep -E 'command' "$CONF" 2>/dev/null | head -10
+    elif [[ -f "$CONF" ]]; then
+        grep -E 'command' "$CONF" 2>/dev/null | head -10
+    else
+        echo "$PROG: no session info available"
+    fi
+}
+
+cmd_launch() {
+    have_greetd || return 2
+    local cmd="${1:-}"
+    [[ -n "$cmd" ]] || { echo "Usage: $PROG launch CMD" >&2; return 1; }
+    # greetd launches via its config; direct invocation isn't typical.
+    # Provide the command for use in greetd config or manual start.
+    echo "$PROG: session command: $cmd"
+    echo "hint: add to $CONF under [[seat.command]] or use tuigreet"
+}
+
+cmd_config() {
+    have_greetd || return 2
+    [[ -f "$CONF" ]] && cat "$CONF" || echo "$PROG: no $CONF"
+}
+
+cmd_restart() {
+    have_greetd || return 2
+    $SUDO "$SYSTEMCTL" restart greetd && echo "greetd restarted"
+}
+
+case "${1:-status}" in
+    status)    cmd_status ;;
+    sessions)  cmd_sessions ;;
+    launch)    shift; cmd_launch "$@" ;;
+    config)    cmd_config ;;
+    restart)   cmd_restart ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")        cmd_status ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
