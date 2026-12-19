@@ -1,6 +1,6 @@
 ---
 name: sigmaos-greetd-maintenance
-description: Maintain SigmaOS-greetd (sigmaos): greetd control — status/sessions/config/restart.
+description: "Maintain SigmaOS-greetd (sigmaos): greetd control — status/sessions/config/restart."
 ---
 
 # SigmaOS-greetd Maintenance & Parity Skill
