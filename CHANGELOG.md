@@ -1,12 +1,11 @@
 # Changelog
 
-All notable changes to `SigmaOS-greetd` are documented in this file.
-
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
-
-## [Unreleased]
+## Unreleased
 
 ### Added
 
-- Initial SigmaOS component implementation: greetd control — status/sessions/config/restart.
+- initial greetd component (2026-12-06, `2cbec38`)
+
+### Changed
+
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `012116c`)
