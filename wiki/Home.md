@@ -4,7 +4,7 @@ greetd control — status/sessions/config/restart.
 
 ## Overview
 
-`SigmaOS-greetd` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-greetd` — greetd control — status/sessions/config/restart. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
