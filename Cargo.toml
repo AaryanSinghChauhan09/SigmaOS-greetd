@@ -3,7 +3,7 @@ name = "sigmaos-greetd"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "greetd control â status/sessions/config/restart."
+description = "greetd control — status/sessions/config/restart."
 [[bin]]
 name = "sigmaos-greetd"
 path = "src/main.rs"
