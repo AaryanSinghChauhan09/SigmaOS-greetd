@@ -2,8 +2,8 @@
 
 - **Description:** greetd control — status/sessions/config/restart.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-greetd`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-greetd`
 - **Tests:** `tests/` present
 - **Provides:** `desktop`
 
@@ -27,10 +27,6 @@ bash -n clean
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-greetd --help
 ```
 
@@ -42,7 +38,8 @@ bash -n clean
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-greetd
+./sigmaos-greetd
 ```
 
 ## Agent notes
