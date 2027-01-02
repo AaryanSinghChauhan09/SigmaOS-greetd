@@ -1,6 +1,7 @@
 ## SigmaOS-greetd
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-greetd — Development Plan
 - [greetd_Wiki](greetd_Wiki.md) — SigmaOS-greetd Component Wiki
 
 ## Fleet
