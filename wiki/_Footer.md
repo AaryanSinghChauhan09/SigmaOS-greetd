@@ -1,0 +1,1 @@
+**SigmaOS-greetd** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-greetd) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-greetd/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
